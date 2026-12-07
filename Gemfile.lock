@@ -34,9 +34,9 @@ GEM
       coffee-script-source
       execjs
     coffee-script-source (1.12.2)
-    commonmarker (2.10.1-arm64-darwin)
-    commonmarker (2.10.1-x86_64-darwin)
-    commonmarker (2.10.1-x86_64-linux)
+    commonmarker (3.0.0-arm64-darwin)
+    commonmarker (3.0.0-x86_64-darwin)
+    commonmarker (3.0.0-x86_64-linux)
     compass (1.0.3)
       chunky_png (~> 1.2)
       compass-core (~> 1.0.2)
@@ -87,7 +87,7 @@ GEM
     google-protobuf (4.36.2-x86_64-linux-gnu)
       bigdecimal
       rake (~> 13.3)
-    govuk_tech_docs (6.6.0.1)
+    govuk_tech_docs (6.6.0.3)
       autoprefixer-rails
       chronic
       concurrent-ruby
@@ -220,7 +220,7 @@ GEM
     prism (2.1.0-arm64-darwin)
     prism (2.1.0-x86_64-darwin)
     prism (2.1.0-x86_64-linux-gnu)
-    public_suffix (7.0.5)
+    public_suffix (7.1.0)
     racc (1.8.1)
     rack (3.1.24)
     rack-livereload (0.6.1)
@@ -233,7 +233,7 @@ GEM
     rb-inotify (0.11.1)
       ffi (~> 1.0)
     redcarpet (3.6.1)
-    rexml (3.4.4)
+    rexml (3.4.5)
     rouge (4.7.0)
     sass (3.4.25)
     sass-embedded (1.108.2-arm64-darwin)
@@ -254,10 +254,10 @@ GEM
       logger
       rack (>= 2.2.4, < 4)
     temple (0.10.7)
-    terser (1.2.8)
+    terser (1.2.9)
       execjs (>= 0.3.0, < 3)
     thor (1.5.0)
-    tilt (2.9.0)
+    tilt (2.10.0)
     toml (0.3.0)
       parslet (>= 1.8.0, < 3.0.0)
     ttfunk (1.8.0)
