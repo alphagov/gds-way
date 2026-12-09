@@ -82,19 +82,20 @@ Prefer actions owned by your team, GDS or GitHub.
 You can enforce this in the repo settings: under Actions -> ['Allow enterprise, and select non-enterprise, actions and reusable workflows'](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#allowing-select-actions-and-reusable-workflows-to-run) select 'Allow actions created by GitHub' and 'Allow actions by Marketplace verified creators' as required.
 
 #### Pinning Actions
-You must pin third-party Actions to full-length Git commit SHA, for example:
 
-```
-- uses: actions/checkout@01aecccf739ca6ff86c0539fbc67a7a5007bbc81 # v2.1.0
-```
+Use GitHub's [workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles) to pin every action your workflows depend on to a specific commit SHA.
 
-Include the semver version in a comment next to the SHA, like this example, to help humans to understand the version.
+GitHub historically recommended pinning third-party actions to a full-length commit SHA in your workflow files. Lockfiles should be adopted instead as they:
 
-When the SHA is updated, please double-check that the commented version is also updated, as Dependabot does not have perfect capability at either identifying the magnitude of the upgrade, or necessarily updating the commented pin.
+- make workflow files more readable
+- are more easily maintainable
+- also pin transitive dependencies
+- no longer need the version to be included as a comment, which can get out of sync with the installed version
+- avoid cases where [the sha can resolve to a different repository](https://www.vaines.org/posts/2026-03-24-the-comforting-lie-of-sha-pinning/)
 
-If the SHA is updated by an externally contributed pull request, be [suspicious](https://www.vaines.org/posts/2026-03-24-the-comforting-lie-of-sha-pinning/).
+Lockfiles are understood by Dependabot and satisfy the "Require actions to be pinned to a full-length commit SHA" setting in "Actions permissions".
 
-Pinned actions are even more important to have a process to keep the version up to date - see: Updating.
+You may also want to introduce an Actions policy to [require a lockfile](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution#require-lockfile).
 
 #### Updating
 
